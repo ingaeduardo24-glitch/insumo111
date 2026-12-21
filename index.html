@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10131f">
+  <title>Blender CAD Academy 3D</title>
+  <link rel="stylesheet" href="estilos/estilos.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="logo">◈ BLENDER <span>CAD ACADEMY</span></div>
+  <div class="tag">FORMACIÓN 3D</div>
+</header>
+
+<main>
+  <section id="inicio" class="panel hero">
+    <div class="eyebrow">ACADEMIA DIGITAL · CAD</div>
+    <h1>Domina el <span>Modelado 3D</span></h1>
+    <p>Aprende los fundamentos del modelado tridimensional en Blender mediante una experiencia interactiva.</p>
+
+    <div class="features">
+      <div>◈ 3 niveles</div>
+      <div>◈ 10 preguntas</div>
+      <div>◈ Certificado PDF</div>
+    </div>
+
+    <label for="nombre">Nombre completo del estudiante</label>
+    <input id="nombre" type="text" placeholder="Escribe tu nombre completo">
+    <button onclick="comenzar()">Comenzar aprendizaje →</button>
+  </section>
+
+  <section id="academia" class="hidden">
+    <div class="welcome">
+      <div>
+        <small>BIENVENIDO/A A LA ACADEMIA</small>
+        <h2 id="saludo"></h2>
+      </div>
+      <div class="avatar">3D</div>
+    </div>
+
+    <div class="progress-box">
+      <div class="progress-label">
+        <span>Progreso de aprendizaje</span>
+        <strong id="porcentaje">0%</strong>
+      </div>
+      <div class="progress"><div id="barra"></div></div>
+    </div>
+
+    <h2 class="section-title">Ruta de aprendizaje</h2>
+
+    <div class="levels">
+      <article class="level">
+        <div class="level-icon">01</div>
+        <span class="difficulty">NIVEL BÁSICO</span>
+        <h3>Fundamentos 3D</h3>
+        <p>Conceptos básicos del espacio tridimensional y las mallas poligonales.</p>
+        <button onclick="abrirNivel(0)">Estudiar nivel →</button>
+      </article>
+
+      <article class="level">
+        <div class="level-icon">02</div>
+        <span class="difficulty">NIVEL INTERMEDIO</span>
+        <h3>Topología y geometría</h3>
+        <p>Aprende sobre topología, edición de mallas y transformaciones.</p>
+        <button onclick="abrirNivel(1)">Estudiar nivel →</button>
+      </article>
+
+      <article class="level">
+        <div class="level-icon">03</div>
+        <span class="difficulty">NIVEL AVANZADO</span>
+        <h3>Modelado profesional</h3>
+        <p>Conoce modificadores, optimización y aplicaciones CAD.</p>
+        <button onclick="abrirNivel(2)">Estudiar nivel →</button>
+      </article>
+    </div>
+
+    <section id="contenido" class="level-content hidden"></section>
+
+    <div class="exam-entry">
+      <div>
+        <small>EVALUACIÓN FINAL</small>
+        <h2>Comprueba tus conocimientos</h2>
+        <p>10 preguntas · Nota sobre 10 · Aprobación desde 7/10.</p>
+      </div>
+      <button onclick="iniciarExamen()">Realizar examen →</button>
+    </div>
+  </section>
+
+  <section id="examen" class="panel hidden">
+    <div class="eyebrow">EVALUACIÓN FINAL</div>
+    <h1>Examen de conocimientos</h1>
+    <p>Selecciona una respuesta por pregunta.</p>
+    <div id="preguntas"></div>
+    <button onclick="calificar()">Finalizar evaluación →</button>
+  </section>
+
+  <section id="resultado" class="panel hidden">
+    <div class="eyebrow">RESULTADO DE EVALUACIÓN</div>
+    <h1 id="mensajeResultado"></h1>
+    <div class="score" id="nota"></div>
+    <p id="detalle"></p>
+    <button id="descargar" onclick="descargarCertificado()">Descargar certificado PDF ↓</button>
+    <button class="secondary" onclick="location.reload()">Volver al inicio</button>
+  </section>
+</main>
+
+<footer>
+  BLENDER CAD ACADEMY 3D · PROYECTO ACADÉMICO CAD
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
